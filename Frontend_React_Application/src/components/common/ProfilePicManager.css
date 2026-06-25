@@ -1,0 +1,271 @@
+/* ===== Profile Picture Manager Styles ===== */
+
+.ppm-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+/* Avatar Wrapper — the circular photo container */
+.ppm-avatar-wrapper {
+  position: relative;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  flex-shrink: 0;
+}
+
+.ppm-large .ppm-avatar-wrapper {
+  width: 160px;
+  height: 160px;
+  border: 4px solid var(--accent-gold, #D6A85C);
+  box-shadow: var(--shadow-premium, 0 20px 45px rgba(0,0,0,0.08));
+}
+
+.ppm-small .ppm-avatar-wrapper {
+  width: 100px;
+  height: 100px;
+  border: 3px solid var(--accent-gold, #D6A85C);
+  box-shadow: var(--shadow-soft, 0 10px 30px rgba(0,0,0,0.04));
+}
+
+.ppm-avatar-wrapper:hover {
+  transform: scale(1.03);
+  box-shadow: var(--shadow-hover, 0 30px 60px rgba(0,0,0,0.12));
+}
+
+.ppm-avatar-wrapper.ppm-drag-over {
+  border-color: var(--primary-rose, #C85C6F);
+  box-shadow: 0 0 0 4px rgba(200, 92, 111, 0.2);
+  transform: scale(1.05);
+}
+
+.ppm-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Overlay (hover camera icon, loading, drag) */
+.ppm-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  border-radius: var(--radius-full);
+}
+
+.ppm-avatar-wrapper:hover .ppm-overlay {
+  opacity: 1;
+}
+
+.ppm-overlay-loading,
+.ppm-overlay-drag {
+  opacity: 1 !important;
+}
+
+.ppm-overlay-drag {
+  background: rgba(200, 92, 111, 0.6);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: var(--font-sans, sans-serif);
+}
+
+.ppm-overlay-btn {
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: var(--radius-full);
+  transition: background 0.2s ease, transform 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ppm-overlay-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.15);
+}
+
+/* Loading Spinner */
+.ppm-spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: var(--radius-full);
+  animation: ppm-spin 0.7s linear infinite;
+}
+
+@keyframes ppm-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Hidden File Input */
+.ppm-file-input {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Status Badges */
+.ppm-no-photo-badge,
+.ppm-error-badge {
+  font-family: var(--font-sans, sans-serif);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.3px;
+}
+
+.ppm-no-photo-badge {
+  background: var(--accent-gold-light, #FAF5E8);
+  color: var(--accent-gold-hover, #BC934E);
+  border: 1px solid rgba(214, 168, 92, 0.25);
+}
+
+.ppm-error-badge {
+  background: rgba(220, 53, 69, 0.08);
+  color: #dc3545;
+  border: 1px solid rgba(220, 53, 69, 0.2);
+}
+
+/* Action Buttons Row */
+.ppm-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.ppm-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 14px;
+  border: none;
+  border-radius: var(--radius-full, 9999px);
+  font-family: var(--font-sans, sans-serif);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.ppm-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ppm-btn svg {
+  flex-shrink: 0;
+}
+
+.ppm-btn-primary {
+  background: var(--primary-rose, #C85C6F);
+  color: #fff;
+}
+
+.ppm-btn-primary:not(:disabled):hover {
+  background: var(--primary-rose-hover, #B54F61);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(200, 92, 111, 0.25);
+}
+
+.ppm-btn-secondary {
+  background: var(--primary-rose-light, #FBF0F2);
+  color: var(--primary-rose, #C85C6F);
+}
+
+.ppm-btn-secondary:hover {
+  background: var(--primary-rose, #C85C6F);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.ppm-btn-danger {
+  background: rgba(220, 53, 69, 0.08);
+  color: #dc3545;
+  border: 1px solid rgba(220, 53, 69, 0.15);
+}
+
+.ppm-btn-danger:hover {
+  background: #dc3545;
+  color: #fff;
+  border-color: #dc3545;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(220, 53, 69, 0.25);
+}
+
+/* URL Input Form */
+.ppm-url-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 320px;
+}
+
+.ppm-url-input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--border-light, #F3ECE2);
+  background: var(--bg-warm-ivory, #FDFBF8);
+  border-radius: var(--radius-sm, 12px);
+  font-family: var(--font-sans, sans-serif);
+  font-size: 0.9rem;
+  color: var(--text-primary, #332B2B);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ppm-url-input:focus {
+  outline: none;
+  border-color: var(--primary-rose, #C85C6F);
+  box-shadow: 0 0 0 3px rgba(200, 92, 111, 0.12);
+}
+
+.ppm-url-actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+/* ===== Responsive Adjustments ===== */
+@media (max-width: 480px) {
+  .ppm-large .ppm-avatar-wrapper {
+    width: 120px;
+    height: 120px;
+  }
+
+  .ppm-actions {
+    gap: 0.4rem;
+  }
+
+  .ppm-btn {
+    padding: 5px 10px;
+    font-size: 0.75rem;
+  }
+
+  .ppm-url-form {
+    max-width: 100%;
+  }
+}

@@ -1,0 +1,419 @@
+/* ===== Gallery Manager Styles ===== */
+
+.gm-container {
+  position: relative;
+  width: 100%;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  padding: 1.25rem;
+  border: 1px solid var(--border-light);
+  transition: all 0.3s ease;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.gm-container.gm-drag-over {
+  border-color: var(--primary-rose);
+  box-shadow: 0 0 0 4px rgba(200, 92, 111, 0.15);
+  background: var(--primary-rose-light);
+}
+
+/* Hidden File Input */
+.gm-file-input {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Uploading/Loading Overlay */
+.gm-loading-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.85);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  border-radius: var(--radius-md);
+  animation: fadeIn 0.2s ease;
+}
+
+/* Dark theme loading adjust */
+[data-theme="dark"] .gm-loading-overlay {
+  background: rgba(20, 20, 20, 0.85);
+}
+
+/* Drag overlay */
+.gm-drag-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(200, 92, 111, 0.8);
+  backdrop-filter: blur(4px);
+  z-index: 11;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  animation: scaleIn 0.2s ease;
+  pointer-events: none;
+}
+
+/* Empty State */
+.gm-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem 1rem;
+  flex: 1;
+}
+
+.gm-empty-icon {
+  color: var(--text-secondary);
+  opacity: 0.6;
+  margin-bottom: 0.75rem;
+}
+
+.gm-empty-state h4 {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--secondary-burgundy);
+  margin-bottom: 0.5rem;
+}
+
+.gm-empty-state p {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  max-width: 320px;
+  margin-bottom: 1.5rem;
+  line-height: 1.4;
+}
+
+.gm-empty-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Gallery Grid */
+.gm-grid-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex: 1;
+}
+
+.gm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 1rem;
+  width: 100%;
+}
+
+.gm-grid-item {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+  background: var(--bg-warm-ivory);
+  transition: transform 0.3s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.3s ease;
+}
+
+.gm-grid-item:hover {
+  transform: scale(1.025);
+  box-shadow: var(--shadow-soft);
+}
+
+.gm-grid-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Item Overlays */
+.gm-item-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.gm-grid-item:hover .gm-item-overlay {
+  opacity: 1;
+}
+
+.gm-delete-btn {
+  background: rgba(220, 53, 69, 0.9);
+  color: #fff;
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.gm-delete-btn:hover {
+  background: #dc3545;
+  transform: scale(1.1);
+}
+
+/* Add Item Card inside Grid */
+.gm-add-item-card {
+  border: 2px dashed var(--border-light);
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gm-add-card-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  transition: color 0.25s ease;
+}
+
+.gm-add-plus {
+  font-size: 2rem;
+  font-weight: 300;
+  line-height: 1;
+  margin-bottom: 2px;
+}
+
+.gm-add-text {
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-family: var(--font-sans);
+}
+
+.gm-add-item-card:hover .gm-add-card-content {
+  color: var(--primary-rose);
+}
+
+.gm-add-item-card .gm-add-item-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.95);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+[data-theme="dark"] .gm-add-item-card .gm-add-item-overlay {
+  background: rgba(30, 30, 30, 0.95);
+}
+
+.gm-add-item-card:hover .gm-add-item-overlay {
+  opacity: 1;
+}
+
+.gm-add-overlay-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 6px 0;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.gm-add-overlay-btn:hover {
+  background: var(--primary-rose-light);
+  border-color: var(--primary-rose);
+  color: var(--primary-rose);
+}
+
+.gm-grid-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border-light);
+  padding-top: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.gm-photo-count {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.gm-hint {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+/* URL Form Container */
+.gm-url-form-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 420px;
+  margin: auto;
+  padding: 0.5rem 0;
+}
+
+.gm-url-form-container h4 {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  color: var(--secondary-burgundy);
+}
+
+.gm-url-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.gm-url-input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-warm-ivory);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  transition: all 0.25s ease;
+}
+
+.gm-url-input:focus {
+  outline: none;
+  border-color: var(--primary-rose);
+  box-shadow: 0 0 0 3px rgba(200, 92, 111, 0.12);
+}
+
+.gm-url-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Shared buttons */
+.gm-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: var(--radius-full);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.gm-btn-primary {
+  background: var(--primary-rose);
+  color: #fff;
+}
+
+.gm-btn-primary:hover {
+  background: var(--primary-rose-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(200, 92, 111, 0.2);
+}
+
+.gm-btn-secondary {
+  background: var(--primary-rose-light);
+  color: var(--primary-rose);
+  border: 1px solid rgba(200, 92, 111, 0.15);
+}
+
+.gm-btn-secondary:hover {
+  background: var(--primary-rose);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+/* Spinner anim */
+.gm-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid rgba(200, 92, 111, 0.2);
+  border-top-color: var(--primary-rose);
+  border-radius: var(--radius-full);
+  animation: gm-spin 0.8s linear infinite;
+}
+
+@keyframes gm-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .gm-grid {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 0.75rem;
+  }
+  
+  .gm-empty-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  .gm-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

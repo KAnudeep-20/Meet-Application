@@ -1,0 +1,206 @@
+/* ========================================
+   ThemeSwitcher Component Styles
+   ======================================== */
+
+.theme-switcher {
+  position: relative;
+  z-index: 1020;
+}
+
+/* ─── Trigger Button ────────────────────── */
+.theme-trigger {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-full);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: var(--shadow-soft);
+  white-space: nowrap;
+}
+
+.theme-trigger:hover {
+  border-color: var(--primary-rose);
+  background: var(--primary-rose-light);
+  color: var(--primary-rose);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-premium);
+}
+
+.theme-trigger-icon {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.theme-trigger-label {
+  line-height: 1;
+}
+
+.theme-trigger-chevron {
+  font-size: 0.7rem;
+  transition: transform 0.25s ease;
+  opacity: 0.6;
+}
+
+.theme-trigger-chevron.open {
+  transform: rotate(180deg);
+}
+
+/* ─── Dropdown Panel ────────────────────── */
+.theme-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 260px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-hover);
+  overflow: hidden;
+
+  /* Animation */
+  opacity: 0;
+  transform: translateY(-8px) scale(0.96);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.theme-panel.open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.theme-panel-header {
+  padding: 12px 16px 8px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.theme-panel-title {
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.theme-panel-options {
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* ─── Theme Option ──────────────────────── */
+.theme-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+.theme-option:hover {
+  background: var(--primary-rose-light);
+}
+
+.theme-option.active {
+  background: var(--primary-rose-light);
+}
+
+.theme-option-icon {
+  font-size: 1.3rem;
+  flex-shrink: 0;
+  width: 28px;
+  text-align: center;
+}
+
+.theme-option-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.theme-option-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.theme-option-desc {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  line-height: 1.3;
+}
+
+.theme-option-check {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--primary-rose);
+  flex-shrink: 0;
+}
+
+.theme-option-previews {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  margin-right: 6px;
+  background: var(--primary-rose-light);
+  padding: 4px 6px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-light);
+  flex-shrink: 0;
+}
+
+.theme-preview-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid var(--border-light);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease;
+}
+
+.theme-option:hover .theme-preview-dot {
+  transform: scale(1.2);
+}
+
+/* ─── Responsive ────────────────────────── */
+@media (max-width: 768px) {
+  .theme-trigger-label {
+    display: none;
+  }
+
+  .theme-trigger-chevron {
+    display: none;
+  }
+
+  .theme-trigger {
+    padding: 8px 10px;
+  }
+
+  .theme-panel {
+    right: -8px;
+    width: 240px;
+  }
+}
